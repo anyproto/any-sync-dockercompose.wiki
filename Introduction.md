@@ -5,4 +5,4 @@ Self-host for any-sync, designed for personal usage or for review and testing pu
 > If you plan to self-host a heavily used any-sync network, please consider other options.
 
 > [!WARNING]
-> Before upgrading please read [Upgrade-Guide](../../wiki/Upgrade-Guide)
+> Before upgrading please read [Upgrade-Guide](../Upgrade-Guide)
