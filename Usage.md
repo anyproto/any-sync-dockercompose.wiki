@@ -1,6 +1,3 @@
-# Prepare
-* install docker and docker-compose https://docs.docker.com/compose/install
-
 # Windows OS specifics
 All commands should be run in PowerShell, not in cmd.exe.
 ## Disable auto convert LF to CRLF
