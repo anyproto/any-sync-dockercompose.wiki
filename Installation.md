@@ -1,1 +1,1 @@
-It is necessary to install Docker Compose - https://docs.docker.com/compose/install
+It is necessary to install Docker and Docker-compose - https://docs.docker.com/compose/install
