@@ -6,3 +6,6 @@ Welcome to the any-sync-dockercompose wiki!
 - [Configuration](./Configuration)
 - [Usage](./Usage)
 - [Troubleshooting & FAQ](./Troubleshooting-&-FAQ)
+- [Compatible versions](./Compatible-versions)
+- [Local build](./Local-build)
+- [Upgrade Guide](./Upgrade-Guide)
