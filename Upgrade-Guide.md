@@ -37,6 +37,4 @@ docker compose exec mongo-1 mongosh --port 27001 --eval 'rs.reconfig({_id: rs.co
 ```
 
 # Upgrading from v3.x.x to v4.x.x
-1. You need to transfer your modifications from the .env file to the .env.override file.
-2. The variable EXTERNAL_LISTEN_HOST is deprecated.
-   Please, use the variable EXTERNAL_LISTEN_HOSTS instead.
+You need to transfer your modifications from the .env file to the .env.override file.
