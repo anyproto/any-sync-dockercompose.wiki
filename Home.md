@@ -9,3 +9,4 @@ Welcome to the any-sync-dockercompose wiki!
 - [Compatible versions](./Compatible-versions)
 - [Local build](./Local-build)
 - [Upgrade Guide](./Upgrade-Guide)
+- [Changelog](./Changelog)
