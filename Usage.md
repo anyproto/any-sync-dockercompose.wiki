@@ -44,41 +44,53 @@ docker compose up -d
 
 # Hints
 
-* show logs:
-  ```
-  docker-compose logs -f any-sync-node
-  docker-compose logs -f any-sync-filenode
-  docker-compose logs -f
-  ```
-* attach to container:
-  ```
-  docker compose exec mongo-1 bash
-  docker compose exec any-sync-node-1 bash
-  docker compose exec any-sync-coordinator bash
-  ```
-* restart certain container:
-  ```
-  docker compose restart any-sync-node-1
-  ```
+## show logs:
+```
+docker-compose logs -f any-sync-node
+docker-compose logs -f any-sync-filenode
+docker-compose logs -f
+```
 
-* get current network config
-  ```
-  docker compose exec mongo-1 mongosh 127.0.0.1:27001/coordinator --eval 'db.getMongo().setReadPref("primaryPreferred"); db.nodeConf.find().sort( { _id: -1 } ).limit(1)'
-  ```
+## attach to container:
+```
+docker compose exec mongo-1 bash
+docker compose exec any-sync-node-1 bash
+docker compose exec any-sync-coordinator bash
+```
 
-* run client (GUI)
-  Download client for [desktop](https://download.anytype.io/)
-  Use `<pathToRepo>/etc/client.yml` as a network configuration for the clients.
-  See [the documentation](https://doc.anytype.io/anytype-docs/data-and-security/self-hosting#switching-between-networks) for more details.
+## restart certain container:
+```
+docker compose restart any-sync-node-1
+```
 
-* run client (CLI)
-  ```
-  # macos example
-  ANYTYPE_LOG_LEVEL="*=DEBUG" ANYPROF=:6060 ANY_SYNC_NETWORK=$(pwd)/etc/client.yml /Applications/Anytype.app/Contents/MacOS/Anytype
-  ```
+## get current network config
+```
+docker compose exec mongo-1 mongosh 127.0.0.1:27001/coordinator --eval 'db.getMongo().setReadPref("primaryPreferred"); db.nodeConf.find().sort( { _id: -1 } ).limit(1)'
+```
 
-* determine the deployed any-sync-* daemons versions
-  ```
-  for I in any-sync-node-{1..3}; do docker compose exec $I any-sync-node -v; done
-  for I in any-sync-{coordinator,filenode,consensusnode}; do docker compose exec $I $I -v; done
-  ```
+## run client (GUI)
+Download client for [desktop](https://download.anytype.io/)
+Use `<pathToRepo>/etc/client.yml` as a network configuration for the clients.
+See [the documentation](https://doc.anytype.io/anytype-docs/data-and-security/self-hosting#switching-between-networks) for more details.
+
+## run client (CLI)
+### MacOS
+```
+ANYTYPE_LOG_LEVEL="*=DEBUG" ANYPROF=:6060 ANY_SYNC_NETWORK=$(pwd)/etc/client.yml /Applications/Anytype.app/Contents/MacOS/Anytype
+```
+
+## determine the deployed any-sync-* daemons versions
+### Separate commands to get the versions from each container:
+```
+docker compose exec any-sync-node-1 any-sync-node -v
+docker compose exec any-sync-node-2 any-sync-node -v
+docker compose exec any-sync-node-3 any-sync-node -v
+docker compose exec any-sync-coordinator any-sync-coordinator -v
+docker compose exec any-sync-filenode any-sync-filenode -v
+docker compose exec any-sync-consensusnode any-sync-consensusnode -v
+```
+### A one-liner to get all versions:
+```
+for I in any-sync-node-{1..3}; do docker compose exec $I any-sync-node -v; done
+for I in any-sync-{coordinator,filenode,consensusnode}; do docker compose exec $I $I -v; done
+```
