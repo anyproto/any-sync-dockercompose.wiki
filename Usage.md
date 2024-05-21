@@ -76,3 +76,9 @@ docker compose up -d
   # macos example
   ANYTYPE_LOG_LEVEL="*=DEBUG" ANYPROF=:6060 ANY_SYNC_NETWORK=$(pwd)/etc/client.yml /Applications/Anytype.app/Contents/MacOS/Anytype
   ```
+
+* determine the deployed any-sync-* daemons versions
+  ```
+  for I in any-sync-node-{1..3}; do docker compose exec $I any-sync-node -v; done
+  for I in any-sync-{coordinator,filenode,consensusnode}; do docker compose exec $I $I -v; done
+  ```
