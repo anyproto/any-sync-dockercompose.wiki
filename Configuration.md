@@ -9,6 +9,9 @@ Also you can use "stage1" or "latest" verions:
 ln -F -s .env.override.stage1 .env.override
 # for use latest version
 ln -F -s .env.override.latest .env.override
+
+# restart after changes
+make restart
 ```
 ### external listen host
 By default, we use only the listen address 127.0.0.1, which is sufficient for running tests and a local client.
@@ -16,4 +19,10 @@ If you need to connect external clients, please add "EXTERNAL_LISTEN_HOSTS" in .
 Use spaces separation, multiline is not supported. For example:
 ```
 EXTERNAL_LISTEN_HOSTS=<yourExternalIp1> <yourExternalIp2 ...
+```
+
+restart after changes
+```
+# restart after changes
+make restart
 ```
