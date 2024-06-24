@@ -26,3 +26,21 @@ restart after changes
 # restart after changes
 make restart
 ```
+
+# custom storage directory
+to change the file storage directory, you need to add the parameter `STORAGE_DIR` to the .env.override file
+
+## clean setup
+```
+echo "STORAGE_DIR=/path/to/your/directory" >> .env.override
+make start
+```
+
+## existing setup
+if you have already run the self-hosted server, you need to transfer the files beforehand:
+```
+make stop
+echo "STORAGE_DIR=/path/to/your/directory" >> .env.override
+mv ./storage /path/to/your/directory
+make start
+```
