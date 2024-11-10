@@ -13,8 +13,12 @@ This document provides detailed instructions for upgrading between different ver
 
 ## Upgrade Process
 
-usually enough to run this update command ```make update```
-in some cases it may be necessary to run ```make upgrade```
+1. Update the Git version to a specific tag:  
+   `git checkout <latest tag>`  
+   or to the latest version in the main branch:  
+   `git fetch -pP && git pull`
+2. Run the command `make update`
+3. Optionally, in some cases, it may be necessary to run `make upgrade`
 
 
 ## After the Upgrade
