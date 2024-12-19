@@ -46,7 +46,11 @@ You need to transfer your modifications from the .env file to the .env.override 
 # Upgrading from v4.x.x to v5.x.x
 A new variable has been added to the .env.common file, so before restarting, you need to run `make generate_env` to regenerate the .env file.
 ```
+git fetch -pP
 git checkout v5.<X>.<X>
 make generate_env
 make restart
 ```
+
+# Upgrading from v5.x.x to v6.x.x
+Same as "Upgrading from v4.x.x to v5.x.x"
