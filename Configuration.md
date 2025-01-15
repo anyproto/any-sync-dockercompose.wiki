@@ -1,7 +1,7 @@
 # Configuration via an env file
 > [!WARNING]
 > The .env file is generated automatically.
-It is based on the .env.common file, which is overridden or extended by variables from the .env.override file.
+It is based on the .env.default file, which is overridden or extended by variables from the .env.override file.
 
 ## Version control
 By default, we use "prod" image version for any-sync-* daemons.
