@@ -94,3 +94,10 @@ docker compose exec any-sync-consensusnode any-sync-consensusnode -v
 for I in any-sync-node-{1..3}; do docker compose exec $I any-sync-node -v; done
 for I in any-sync-{coordinator,filenode,consensusnode}; do docker compose exec $I $I -v; done
 ```
+### Get docker container versions:
+```
+docker ps --format '{{.ID}} {{.Image}}' | while read -r id image; do
+    image_id=$(docker inspect --format '{{.Image}}' "$id")
+    echo "Container: $id, Image: $image, Image ID: $image_id"
+done
+```
