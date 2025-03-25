@@ -14,6 +14,7 @@ If you encounter an error when starting MongoDB that says:
 ```
 MongoDB 5.0+ requires a CPU with AVX support, and your current system does not appear to have that!
 ```
+It means that you have outdated or specific hardware (home NAS, network router, kettle, microwave, etс.).  
 Then you can use MongoDB version 4.x. To do this, you need to perform the following steps:
 1. set mongo version in .env.override file:
    ```
