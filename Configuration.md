@@ -74,7 +74,7 @@ ANY_SYNC_CONSENSUSNODE_QUIC_PORT=1016
 ### iptables Configuration Example
 To open the necessary ports for both TCP and UDP traffic using iptables, you can use the following commands:
 ```
-# Open standard TCP ports
+# Open YAMUX TCP ports
 iptables -A INPUT -p tcp --dport 1001 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1002 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1003 -j ACCEPT
