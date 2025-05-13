@@ -12,3 +12,4 @@ Welcome to the any-sync-dockercompose wiki!
 - [Upgrade Guide](./Upgrade-Guide)
 - [Backups](./Backups)
 - [Changelog](./Changelog)
+- [Using proxy, VPN, and other](./Using-proxy,-VPN,-and-other)
