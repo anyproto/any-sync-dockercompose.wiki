@@ -106,3 +106,67 @@ iptables -L
 6. `make start`
 
 Once the files are uploaded to the Anytype space, they will be uploaded to the bucket in encrypted form.
+
+## Running as a non-privileged user (only for linux)
+### this block need only for NEW setup
+```
+# clone repo
+git clone https://github.com/anyproto/any-sync-dockercompose.git
+cd any-sync-dockercompose/
+# create directories for volumes
+mkdir -p storage/anyStorage/any-sync-node-{1..3} storage/any-sync-node-{1..3} storage/{minio,mongo-1,redis} storage/networkStore/{any-sync-consensusnode,any-sync-coordinator,any-sync-filenode,any-sync-node-1,any-sync-node-2,any-sync-node-3}
+```
+
+### setup
+```
+# shutdown docker containers
+make stop
+
+# fix permissions
+chown -R $(id -u):$(id -g) storage/
+
+# set custom variables
+cat <<EOF > .env.override
+UID=$(id -u)
+GID=$(id -g)
+EOF
+
+# add `user` settings for all containers in docker compose
+cat <<EOF > docker-compose.override.yml
+x-defaults: &defaults
+  user: "\${UID}:\${GID}"
+
+services:
+  generateconfig-anyconf:
+    <<: *defaults
+  generateconfig-processing:
+    <<: *defaults
+  mongo-1:
+    <<: *defaults
+  redis:
+    <<: *defaults
+  minio:
+    <<: *defaults
+  create-bucket:
+    <<: *defaults
+  any-sync-coordinator_bootstrap:
+    <<: *defaults
+  any-sync-coordinator:
+    <<: *defaults
+  any-sync-filenode:
+    <<: *defaults
+  any-sync-node-1:
+    <<: *defaults
+  any-sync-node-2:
+    <<: *defaults
+  any-sync-node-3:
+    <<: *defaults
+  any-sync-consensusnode:
+    <<: *defaults
+  netcheck:
+    <<: *defaults
+EOF
+
+# run docker containers
+make start
+```
