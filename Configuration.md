@@ -126,10 +126,13 @@ make stop
 chown -R $(id -u):$(id -g) storage/
 
 # set custom variables
-cat <<EOF > .env.override
+cat <<EOF >> .env.override
 UID=$(id -u)
 GID=$(id -g)
 EOF
+
+# !!! WARNING !!! This will overwrite your docker-compose.override.yml file !!!
+# if you're already using docker-compose.override.yml, please merge the changes manually.
 
 # add `user` settings for all containers in docker compose
 cat <<EOF > docker-compose.override.yml
