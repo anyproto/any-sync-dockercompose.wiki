@@ -5,7 +5,7 @@ It is based on the .env.default file, which is overridden or extended by variabl
 
 ## Version control
 By default, we use stable "prod" image version for any-sync-* daemons.
-Also you can use "stage1" or "latest" verions:
+Also you can use "stage1" or "latest" versions:
 ```
 # for use stage1 version
 ln -F -s .env.override.stage1 .env.override
@@ -23,7 +23,7 @@ Use spaces separation, multiline is not supported. For example:
 EXTERNAL_LISTEN_HOSTS=<yourExternalIp1> <yourExternalIp2> ...
 ```
 
-restart after changes
+Restart after changes:
 ```
 make restart
 ```
@@ -107,8 +107,8 @@ iptables -L
 
 Once the files are uploaded to the Anytype space, they will be uploaded to the bucket in encrypted form.
 
-## Running as a non-privileged user (only for linux)
-### this block need only for NEW setup
+## Running as a non-privileged user (Linux only)
+### New setup only
 ```
 # clone repo
 git clone https://github.com/anyproto/any-sync-dockercompose.git
@@ -117,7 +117,7 @@ cd any-sync-dockercompose/
 mkdir -p storage/anyStorage/any-sync-node-{1..3} storage/any-sync-node-{1..3} storage/{minio,mongo-1,redis} storage/networkStore/{any-sync-consensusnode,any-sync-coordinator,any-sync-filenode,any-sync-node-1,any-sync-node-2,any-sync-node-3}
 ```
 
-### setup
+### Setup
 ```
 # shutdown docker containers
 make stop

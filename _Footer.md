@@ -10,6 +10,6 @@ Thank you for your desire to develop Anytype together!
 🤝 Follow us on [Github](https://github.com/anyproto) and join the [Contributors Community](https://github.com/orgs/anyproto/discussions).
 
 ---
-Made by Any — a Swiss association 🇨 🇭
+Made by Any — a Swiss association 🇨🇭
 
 Licensed under [MIT](../blob/main/LICENSE.md).

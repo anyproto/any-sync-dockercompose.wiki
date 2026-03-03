@@ -1,21 +1,21 @@
-# mongo replica set error
-if you have mongo replica set error like this:
+# Mongo replica set error
+If you have a mongo replica set error like this:
 ```
 test> rs.status()
 MongoServerError: Our replica set config is invalid or we are not a member of it
 ```
-please run command:
+Please run:
 ```
 docker compose exec mongo-1 mongosh --port 27001 --eval 'rs.reconfig({_id: rs.conf()._id, members: [{ _id: 0, host: "mongo-1:27001" }]}, {force: true});'
 ```
 
 # MongoDB requires a CPU with AVX support
-If you encounter an error when starting MongoDB that says:
+If you encounter this error when starting MongoDB:
 ```
 MongoDB 5.0+ requires a CPU with AVX support, and your current system does not appear to have that!
 ```
-It means that you have outdated or specific hardware (home NAS, network router, kettle, microwave, etс.).  
-Then you can use MongoDB version 4.x. To do this, you need to perform the following steps:
+This means your hardware does not support AVX instructions (e.g. home NAS, network router, or other older hardware).
+You can use MongoDB version 4.x instead. To do this:
 1. set mongo version in .env.override file:
    ```
    MONGO_VERSION=4.4.29

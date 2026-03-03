@@ -46,9 +46,9 @@ docker compose up -d
 
 ## show logs:
 ```
-docker-compose logs -f any-sync-node
-docker-compose logs -f any-sync-filenode
-docker-compose logs -f
+docker compose logs -f any-sync-node
+docker compose logs -f any-sync-filenode
+docker compose logs -f
 ```
 
 ## attach to container:

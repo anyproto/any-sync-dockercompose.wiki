@@ -1,16 +1,21 @@
-All data is stored in the folder `STORAGE_DIR="./storage"`.  
-It is sufficient to set up a backup of the data in this folder.  
-It is recommended to stop the environment during the backup.  
+All data is stored in the folder `STORAGE_DIR="./storage"`.
+Configuration files are stored in `./etc/`.
 
-# Here is an example backup script:  
+It is recommended to stop the environment during the backup.
+
+## Example backup script
+
 ```bash
 make stop
-rsync -a ./storage/ /backup/$(date +%Y%m%d-%H%M%S)/
+rsync -a ./storage/ /backup/$(date +%Y%m%d-%H%M%S)/storage/
+rsync -a ./etc/ /backup/$(date +%Y%m%d-%H%M%S)/etc/
 make start
 ```
 
 # Restoring backup
-## to a new self-hosted server
+
+## To a new self-hosted server
+
 ```bash
 git clone https://github.com/anyproto/any-sync-dockercompose.git
 cd any-sync-dockercompose
@@ -20,7 +25,8 @@ chown -R <your current user> ./storage/
 make start
 ```
 
-## on an existing self-hosted server
+## On an existing self-hosted server
+
 ```bash
 cd any-sync-dockercompose
 make stop

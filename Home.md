@@ -1,4 +1,6 @@
-Welcome to the any-sync-dockercompose wiki!
+Welcome to the **any-sync-dockercompose** wiki!
+
+`any-sync-dockercompose` is a Docker Compose setup for self-hosting the [any-sync](https://github.com/anyproto/any-sync) network — designed for personal use, review, and testing.
 
 # Table of Contents
 - [Introduction](./Introduction)
@@ -6,6 +8,7 @@ Welcome to the any-sync-dockercompose wiki!
 - [Installation](./Installation)
 - [Configuration](./Configuration)
 - [Usage](./Usage)
+- [Anytype CLI](./Anytype-cli)
 - [Troubleshooting & FAQ](./Troubleshooting-&-FAQ)
 - [Compatible versions](./Compatible-versions)
 - [Local build](./Local-build)
