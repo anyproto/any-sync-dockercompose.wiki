@@ -34,7 +34,7 @@ You can use MongoDB version 4.x instead. To do this:
 
 # Connectivity diagnostics for any-sync-* services
   ```
-  docker compose run netcheck any-sync-netcheck -c /conf/nodes.yml 2>&1
+  docker compose run netcheck 'any-sync-netcheck -c /conf/nodes.yml'
   ```
 
 # Conteiner versions
