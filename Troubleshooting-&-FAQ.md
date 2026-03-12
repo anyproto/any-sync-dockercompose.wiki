@@ -32,7 +32,12 @@ You can use MongoDB version 4.x instead. To do this:
    make restart
    ```
 
-# connectivity diagnostics for any-sync-* services
+# Connectivity diagnostics for any-sync-* services
   ```
   docker compose run netcheck any-sync-netcheck -c /conf/nodes.yml 2>&1
+  ```
+
+# Conteiner versions
+  ```
+  docker ps --format '{{.ID}} {{.Image}}' | while read -r id image; do     image_id=$(docker inspect --format '{{.Image}}' "$id");     echo "Container: $id, Image: $image, Image ID: $image_id"; done
   ```
