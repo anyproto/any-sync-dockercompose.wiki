@@ -41,10 +41,10 @@ docker compose exec mongo-1 mongosh --port 27001 --eval 'rs.reconfig({_id: rs.co
 ```
 
 # Upgrading from v3.x.x to v4.x.x
-You need to transfer your modifications from the .env file to the .env.override file.
+You need to transfer your modifications from the `.env` file to the `.env.override` file.
 
 # Upgrading from v4.x.x to v5.x.x
-A new variable has been added to the .env.common file, so before restarting, you need to run `make generate_env` to regenerate the .env file.
+A new variable has been added to the `.env.common` file, so before restarting, you need to run `make generate_env` to regenerate the `.env` file.
 ```
 git fetch -pP
 git checkout v5.<X>.<X>
@@ -54,3 +54,6 @@ make restart
 
 # Upgrading from v5.x.x to v6.x.x
 Same as [Upgrading from v4.x.x to v5.x.x](#upgrading-from-v4xx-to-v5xx).
+
+# Upgrading from v6.x.x to v7.x.x
+If you used `EXTERNAL_LISTEN_HOST` (singular) in your `.env.override`, rename it to `EXTERNAL_LISTEN_HOSTS` in your `.env`.

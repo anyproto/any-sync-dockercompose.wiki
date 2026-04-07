@@ -1,59 +1,57 @@
-# Configuration via an env file
-> [!WARNING]
-> The .env file is generated automatically.
-It is based on the .env.default file, which is overridden or extended by variables from the .env.override file.
+# Configuration via `.env`
 
-## Version control
-By default, we use stable "prod" image version for any-sync-* daemons.
-Also you can use "stage1" or "latest" versions:
+Copy `.env.example` to `.env` and edit it directly:
+```bash
+cp .env.example .env
 ```
-# for use stage1 version
-ln -F -s .env.override.stage1 .env.override
-# for use latest version
-ln -F -s .env.override.latest .env.override
 
-# restart after changes
-make restart
+All customizations go into `.env`. The file is well-commented — each section explains the available variables.
+
+## Service versions
+
+By default, `.env.example` contains pinned versions tested together. To fetch the latest compatible set automatically:
+```bash
+./update-versions.sh
 ```
+This updates the `ANY_SYNC_*_VERSION` variables in `.env` from the Anytype API. Re-run it whenever you want to upgrade.
+
 ## External listen host
-By default, we use only the listen address 127.0.0.1, which is sufficient for running tests and a local client.
-If you need to connect external clients, please add "EXTERNAL_LISTEN_HOSTS" in .env.override file.
-Use spaces separation, multiline is not supported. For example:
-```
-EXTERNAL_LISTEN_HOSTS=<yourExternalIp1> <yourExternalIp2> ...
-```
 
-Restart after changes:
+By default, services bind to `127.0.0.1` (local-only). To expose them to external clients, set `EXTERNAL_LISTEN_HOSTS` in `.env`:
 ```
+EXTERNAL_LISTEN_HOSTS="<yourExternalIp1> <yourExternalIp2>"
+```
+Multiple IPs are space-separated. Restart after changes:
+```bash
 make restart
 ```
 
 ## Custom storage directory
-To change the file storage directory, you need to add the parameter `STORAGE_DIR` to the .env.override file
 
 ### Clean setup
-```
-echo "STORAGE_DIR=/path/to/your/directory" >> .env.override
+```bash
+echo 'STORAGE_DIR=/path/to/your/directory' >> .env
 make start
 ```
 
 ### Existing setup
-if you have already run the self-hosted server, you need to transfer the files beforehand:
-```
+```bash
 make stop
-echo "STORAGE_DIR=/path/to/your/directory" >> .env.override
+# transfer existing data
 mv ./storage /path/to/your/directory
+# update .env
+sed -i 's|^STORAGE_DIR=.*|STORAGE_DIR=/path/to/your/directory|' .env
 make start
 ```
 
 ## Firewall
-To ensure that the application works properly, the client must have access to the any-sync-* services (daemons).  
-You can retrieve the list of listening ports by using the following command:
-```
-grep 'ANY_SYNC_.*_PORT=' .env.default
-```
-Here is an example of the output:
 
+Retrieve the list of listening ports from `.env`:
+```bash
+grep 'ANY_SYNC_.*_PORT=' .env
+```
+
+Example output:
 ```
 ANY_SYNC_NODE_1_PORT=1001
 ANY_SYNC_NODE_1_QUIC_PORT=1011
@@ -68,13 +66,12 @@ ANY_SYNC_FILENODE_QUIC_PORT=1015
 ANY_SYNC_CONSENSUSNODE_PORT=1006
 ANY_SYNC_CONSENSUSNODE_QUIC_PORT=1016
 ```
-* QUIC ports (those ending in _QUIC_PORT) operate over the UDP protocol.
-* Standard ports operate over the TCP protocol.
+* QUIC ports (ending in `_QUIC_PORT`) use UDP.
+* Standard ports use TCP.
 
-### iptables Configuration Example
-To open the necessary ports for both TCP and UDP traffic using iptables, you can use the following commands:
-```
-# Open YAMUX TCP ports
+### iptables example
+```bash
+# TCP (YAMUX)
 iptables -A INPUT -p tcp --dport 1001 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1002 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1003 -j ACCEPT
@@ -82,7 +79,7 @@ iptables -A INPUT -p tcp --dport 1004 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1005 -j ACCEPT
 iptables -A INPUT -p tcp --dport 1006 -j ACCEPT
 
-# Open QUIC UDP ports
+# UDP (QUIC)
 iptables -A INPUT -p udp --dport 1011 -j ACCEPT
 iptables -A INPUT -p udp --dport 1012 -j ACCEPT
 iptables -A INPUT -p udp --dport 1013 -j ACCEPT
@@ -90,51 +87,41 @@ iptables -A INPUT -p udp --dport 1014 -j ACCEPT
 iptables -A INPUT -p udp --dport 1015 -j ACCEPT
 iptables -A INPUT -p udp --dport 1016 -j ACCEPT
 ```
-Make sure to adjust the port numbers as necessary according to your actual configuration.  
-After running the commands, you can verify the new iptables rules by using:
-
-```
-iptables -L
-```
+Verify with `iptables -L`. Adjust port numbers if you changed defaults in `.env`.
 
 ## Use AWS S3 (or any other cloud-based S3)
 1. `make down`
-2. Delete the lines "**endpoint**" and "**forcePathStyle**" from the [any-sync-filenode config file](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-generateconfig/etc/filenode.yml). 
+2. Delete the lines "**endpoint**" and "**forcePathStyle**" from the [any-sync-filenode config file](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-generateconfig/etc/filenode.yml).
 3. Specify your current AWS S3 **region** [here](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-generateconfig/etc/filenode.yml#L6).
-4. Specify your valid `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `MINIO_BUCKET` (just use the name AWS S3 bucket) in **.env.override** file.
-5. Remove **minio** and **create-bucket** services from [docker-compose.yml](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L56). Remove [dependency](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L127) within any-sync-filenode service.
+4. Set `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `MINIO_BUCKET` (use your S3 bucket name) in `.env`.
+5. Remove **minio** and **create-bucket** services from [docker-compose.yml](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L56). Remove the [dependency](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L127) within any-sync-filenode service.
 6. `make start`
 
-Once the files are uploaded to the Anytype space, they will be uploaded to the bucket in encrypted form.
+Files uploaded to Anytype spaces will be stored in the bucket in encrypted form.
 
 ## Running as a non-privileged user (Linux only)
 ### New setup only
-```
-# clone repo
+```bash
 git clone https://github.com/anyproto/any-sync-dockercompose.git
 cd any-sync-dockercompose/
-# create directories for volumes
 mkdir -p storage/anyStorage/any-sync-node-{1..3} storage/any-sync-node-{1..3} storage/{minio,mongo-1,redis} storage/networkStore/{any-sync-consensusnode,any-sync-coordinator,any-sync-filenode,any-sync-node-1,any-sync-node-2,any-sync-node-3}
 ```
 
 ### Setup
-```
-# shutdown docker containers
+```bash
 make stop
 
-# fix permissions
 chown -R $(id -u):$(id -g) storage/
 
-# set custom variables
-cat <<EOF >> .env.override
+# Append UID/GID to .env
+cat <<EOF >> .env
 UID=$(id -u)
 GID=$(id -g)
 EOF
 
 # !!! WARNING !!! This will overwrite your docker-compose.override.yml file !!!
-# if you're already using docker-compose.override.yml, please merge the changes manually.
+# If you're already using docker-compose.override.yml, merge the changes manually.
 
-# add `user` settings for all containers in docker compose
 cat <<EOF > docker-compose.override.yml
 x-defaults: &defaults
   user: "\${UID}:\${GID}"
@@ -170,6 +157,5 @@ services:
     <<: *defaults
 EOF
 
-# run docker containers
 make start
 ```

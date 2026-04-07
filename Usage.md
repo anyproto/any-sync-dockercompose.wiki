@@ -9,9 +9,8 @@ git config --global core.autocrlf false
 In the Windows operating system, the make utility is typically absent.  
 Therefore, you will need to run docker-compose manually.
 ```
-# Generate config
-docker buildx build --tag generateconfig-env --file Dockerfile-generateconfig-env .
-docker run --rm --volume ${PWD}/:/code/ generateconfig-env
+# Create env file
+cp .env.example .env
 # Run containers
 docker compose up -d
 ```

@@ -16,7 +16,7 @@ MongoDB 5.0+ requires a CPU with AVX support, and your current system does not a
 ```
 This means your hardware does not support AVX instructions (e.g. home NAS, network router, or other older hardware).
 You can use MongoDB version 4.x instead. To do this:
-1. set mongo version in .env.override file:
+1. set mongo version in `.env`:
    ```
    MONGO_VERSION=4.4.29
    ```

@@ -19,7 +19,9 @@ make start
 ```bash
 git clone https://github.com/anyproto/any-sync-dockercompose.git
 cd any-sync-dockercompose
-echo 'EXTERNAL_LISTEN_HOSTS=<NEW SERVER HOST OR IP>' > .env.override
+cp .env.example .env
+# Set the new server's external IP in .env:
+sed -i 's|^EXTERNAL_LISTEN_HOSTS=.*|EXTERNAL_LISTEN_HOSTS="<NEW SERVER HOST OR IP>"|' .env
 cp -rp path/to/backup/storage ./storage
 chown -R <your current user> ./storage/
 make start
