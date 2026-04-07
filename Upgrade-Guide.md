@@ -56,4 +56,14 @@ make restart
 Same as [Upgrading from v4.x.x to v5.x.x](#upgrading-from-v4xx-to-v5xx).
 
 # Upgrading from v6.x.x to v7.x.x
-If you used `EXTERNAL_LISTEN_HOST` (singular) in your `.env.override`, rename it to `EXTERNAL_LISTEN_HOSTS` in your `.env`.
+The `.env` file is no longer auto-generated. The `.env.default` and `.env.override` files have been replaced by a single `.env.example`.
+
+1. Pull the latest changes:
+   ```
+   git fetch -pP && git pull
+   ```
+2. Create your new `.env` from the example:
+   ```
+   cp .env.example .env
+   ```
+3. Re-apply any customizations you had in `.env.override` directly into `.env` (e.g. `EXTERNAL_LISTEN_HOSTS`, `STORAGE_DIR`, etc.).
