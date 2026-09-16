@@ -90,12 +90,12 @@ iptables -A INPUT -p udp --dport 1016 -j ACCEPT
 Verify with `iptables -L`. Adjust port numbers if you changed defaults in `.env`.
 
 ## Use AWS S3 (or any other cloud-based S3)
+By default the stack runs a local [Garage](https://garagehq.deuxfleurs.fr/) container as its S3 backend. To use a cloud-based S3 instead:
 1. `make down`
 2. Delete the lines "**endpoint**" and "**forcePathStyle**" from the [any-sync-filenode config file](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-generateconfig/etc/filenode.yml).
-3. Specify your current AWS S3 **region** [here](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-generateconfig/etc/filenode.yml#L6).
-4. Set `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `MINIO_BUCKET` (use your S3 bucket name) in `.env`.
-5. Remove **minio** and **create-bucket** services from [docker-compose.yml](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L56). Remove the [dependency](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml#L127) within any-sync-filenode service.
-6. `make start`
+3. Set `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET` (use your S3 bucket name) and `S3_REGION` in `.env`.
+4. Remove the **garage** service from [docker-compose.yml](https://github.com/anyproto/any-sync-dockercompose/blob/main/docker-compose.yml) and the **garage** dependency within the any-sync-filenode service. `GARAGE_VERSION`, `GARAGE_RPC_SECRET` and `S3_ENDPOINT` can then be dropped from `.env`.
+5. `make start`
 
 Files uploaded to Anytype spaces will be stored in the bucket in encrypted form.
 
@@ -104,7 +104,7 @@ Files uploaded to Anytype spaces will be stored in the bucket in encrypted form.
 ```bash
 git clone https://github.com/anyproto/any-sync-dockercompose.git
 cd any-sync-dockercompose/
-mkdir -p storage/anyStorage/any-sync-node-{1..3} storage/any-sync-node-{1..3} storage/{minio,mongo-1,redis} storage/networkStore/{any-sync-consensusnode,any-sync-coordinator,any-sync-filenode,any-sync-node-1,any-sync-node-2,any-sync-node-3}
+mkdir -p storage/anyStorage/any-sync-node-{1..3} storage/any-sync-node-{1..3} storage/{garage,mongo-1,redis} storage/networkStore/{any-sync-consensusnode,any-sync-coordinator,any-sync-filenode,any-sync-node-1,any-sync-node-2,any-sync-node-3}
 ```
 
 ### Setup
@@ -135,9 +135,7 @@ services:
     <<: *defaults
   redis:
     <<: *defaults
-  minio:
-    <<: *defaults
-  create-bucket:
+  garage:
     <<: *defaults
   any-sync-coordinator_bootstrap:
     <<: *defaults
