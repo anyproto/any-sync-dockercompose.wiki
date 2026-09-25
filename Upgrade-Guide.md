@@ -119,8 +119,9 @@ Add (keep your existing `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`):
 ```ini
 GARAGE_VERSION=v2.3.0
 
-# used only by the one-off migration below
-MINIO_LEGACY_VERSION=RELEASE.2025-09-07T16-13-09Z.hotfix.7aa24e772
+# used only by the one-off migration below; official MinIO images are no longer
+# published, so a community build is used (any MinIO image you still have locally works too)
+MINIO_LEGACY_IMAGE=pgsty/minio:RELEASE.2026-08-04T00-00-00Z
 RCLONE_VERSION=1.71.1
 
 S3_ENDPOINT=http://garage:3900
