@@ -101,8 +101,11 @@ Make sure you have enough free disk space: during the migration the blobs exist 
 ## 3. Update the repository and your `.env`
 
 ```
-git fetch -pP && git checkout v8.0.0
+git fetch -pP && git checkout v8.0.1
 ```
+
+> **Use v8.0.1 or later.** In v8.0.0 the `migrate` profile uses the official `quay.io/minio/minio` image,
+> which is no longer published, so `make migrate` may fail to pull it. v8.0.1 switches to a community build.
 
 If you never customized `.env`, just run `cp .env.example .env` and re-apply your settings
 (e.g. `EXTERNAL_LISTEN_HOSTS`, `STORAGE_DIR`). Otherwise apply the changes by hand.
